@@ -1,217 +1,42 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VolePi | Gaming Launchpad</title>
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#190d30;color:white;font:16px Arial,sans-serif;text-align:center}
-main{max-width:540px;margin:auto;padding:18px}
-header{padding:18px 0}
-h1{color:#ffd65a;margin:0;font-size:38px}
-h2{margin:8px 0;color:#ffd65a}
-p{line-height:1.5}
-button{border:0;border-radius:12px;padding:13px 16px;font-size:16px;font-weight:bold;cursor:pointer;background:#ffd65a;color:#190d30;touch-action:manipulation}
-button:disabled{opacity:.5;cursor:default}
-.card{background:#30204b;border:1px solid #65458c;border-radius:20px;margin:16px 0;padding:16px}
-.tag{color:#b7a5d5;font-size:12px;letter-spacing:1px}
-.stats{display:flex;justify-content:space-around;margin:15px 0;color:#e5d8fa}
-.stats strong{display:block;color:white;font-size:25px}
-.pitch{position:relative;overflow:hidden;height:245px;border-radius:14px;background:repeating-linear-gradient(0deg,#168246 0 35px,#1b9151 35px 70px)}
-.goal{position:absolute;top:20px;left:10%;width:80%;height:108px;border:5px solid white;border-bottom:2px solid white;background:repeating-linear-gradient(0deg,transparent 0 13px,#ffffff48 13px 14px),repeating-linear-gradient(90deg,transparent 0 13px,#ffffff48 13px 14px),#145d39}
-.keeper{position:absolute;top:67px;left:50%;width:46px;height:53px;transform:translateX(-50%);transition:left .32s;font-size:42px;line-height:1}
-.spot{position:absolute;top:81%;left:50%;width:7px;height:7px;border-radius:50%;background:white;transform:translate(-50%,-50%)}
-.ball{position:absolute;left:50%;top:81%;transform:translate(-50%,-50%);font-size:31px;transition:left .45s,top .45s}
-.pitch.reset .ball,.pitch.reset .keeper{transition:none}
-.controls{display:flex;gap:7px;margin-top:12px}
-.controls button{flex:1;min-width:0;padding:12px 2px;background:#4c376e;color:white}
-.controls button.active{background:#ffd65a;color:#190d30}
-.meter{position:relative;height:17px;border-radius:10px;background:#6a416b;overflow:hidden;margin:10px 0}
-.zone{position:absolute;left:55%;width:30%;height:100%;background:#32d68b}
-#needle{position:absolute;left:0%;width:5px;height:100%;background:white}
-#shoot{width:100%;margin-top:7px}
-#result{min-height:48px;margin:10px 0;font-weight:bold}
-#restart{background:transparent;color:#ffd65a;border:1px solid #98783e}
-footer{color:#b7a5d5;font-size:12px;padding:12px}
-</style>
-</head>
-<body>
-<main>
-<header>
-<p class="tag">PI TESTNET • GAMING LAUNCHPAD</p>
-<h1>🎮 VolePi</h1>
-<p>Discover. Play. Launch.</p>
-<button id="login">Sign in with Pi</button>
-<p id="status">Welcome, Pioneer!</p>
-</header>
-
-<section class="card">
-<span class="tag">FREE TO PLAY</span>
-<h2>⚽ Vole Football</h2>
-<p>5 penalties. Beat the goalkeeper!</p>
-
-<div class="stats">
-<div>GOALS<strong id="goals">0</strong></div>
-<div>SHOTS<strong id="shots">0 / 5</strong></div>
-<div>BEST<strong id="best">0</strong></div>
-</div>
-
-<div class="pitch reset" id="pitch">
-<div class="goal"></div>
-<div class="keeper" id="keeper">🧤</div>
-<div class="spot"></div>
-<div class="ball" id="ball">⚽</div>
-</div>
-
-<p>Choose a direction:</p>
-<div class="controls">
-<button class="aim" data-dir="0">↖ Left</button>
-<button class="aim active" data-dir="1">↑ Center</button>
-<button class="aim" data-dir="2">↗ Right</button>
-</div>
-
-<p>Press SHOOT when the marker is green.</p>
-<div class="meter">
-<div class="zone"></div>
-<div id="needle"></div>
-</div>
-
-<button id="shoot">⚽ SHOOT</button>
-<p id="result" aria-live="polite">Ready for your first penalty!</p>
-<button id="restart">Play again</button>
-</section>
-
-<section class="card">
-<h2>🏎️ Pi Racing</h2>
-<p>Coming soon</p>
-</section>
-
-<section class="card">
-<h2>🚀 Space Adventure</h2>
-<p>Coming soon</p>
-</section>
-
-<footer>
-VolePi • Testnet 2026<br>
-Game scores have no monetary value.
-</footer>
-</main>
-
+*{box-sizing:border-box}body{margin:0;background:#190d30;color:#fff;font:16px Arial,sans-serif;text-align:center}main{max-width:580px;margin:auto;padding:16px}header{padding:16px 0}h1{font-size:38px;color:#ffd65a;margin:0}h2{margin:8px 0;color:#ffd65a}p{line-height:1.5}button{border:0;border-radius:12px;padding:13px;font:bold 15px Arial;background:#ffd65a;color:#190d30;cursor:pointer;touch-action:manipulation}button:disabled{opacity:.5;cursor:default}button:focus-visible{outline:3px solid white;outline-offset:3px}.tag{color:#cbb9e8;font-size:11px;letter-spacing:1.7px}.card{background:#30204b;border:1px solid #65458c;border-radius:20px;padding:15px;margin:16px 0}.stats,.controls{display:flex;gap:8px;justify-content:space-around}.stats{margin:18px 0;color:#cbb9e8;font-size:12px}.stats strong{display:block;color:white;font-size:29px;margin-top:5px}.controls button{flex:1;background:#4c376e;color:white}.controls button.active{background:#ffd65a;color:#190d30}.pitch{position:relative;overflow:hidden;border-radius:13px;background:#147646}.pitch svg{display:block;width:100%;height:auto}.meter{height:20px;position:relative;border-radius:10px;background:#985967;overflow:hidden;margin:12px 0}.zone{position:absolute;left:55%;width:30%;height:100%;background:#37d58a}#needle{position:absolute;left:0%;height:100%;width:5px;background:white;box-shadow:0 0 6px black}#shoot{width:100%;font-size:20px}#result{min-height:48px;font-weight:bold}#restart,#sound{background:transparent;border:1px solid #98783e;color:#ffd65a;margin:4px}.banner{position:absolute;top:42%;left:0;width:100%;font-size:clamp(24px,9vw,44px);font-weight:900;color:#ffe16e;text-shadow:0 3px 8px #000;pointer-events:none;opacity:0}.banner.show{animation:celebrate .85s both}@keyframes celebrate{0%{opacity:0;transform:scale(.6)}25%,75%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.1)}}footer{color:#cbb9e8;font-size:12px;padding:12px}.dots{display:flex;justify-content:center;gap:8px;margin:10px}.dots span{width:12px;height:12px;border-radius:50%;background:#65517e}.dots .goal{background:#36d68b}.dots .miss{background:#fa7889}
+</style></head><body><main>
+<header><p class="tag">PI TESTNET • GAMING LAUNCHPAD</p><h1>🎮 VolePi</h1><p>Discover. Play. Launch.</p><button id="login">Sign in with Pi</button><p id="status" aria-live="polite">Welcome, Pioneer!</p></header>
+<section class="card"><span class="tag">FREE TO PLAY • SEASON 01</span><h2>⚽ Vole Football 2.0</h2><p>5 penalties. Beat the goalkeeper!</p>
+<div class="stats"><div>GOALS<strong id="goals">0</strong></div><div>SHOTS<strong id="shots">0 / 5</strong></div><div>BEST<strong id="best">0</strong></div></div>
+<div class="dots" id="dots" aria-hidden="true"></div>
+<div class="pitch">
+<svg viewBox="0 0 360 290" role="img" aria-label="Football stadium with goalkeeper and striker">
+<defs><linearGradient id="grass" x2="0" y2="1"><stop stop-color="#176b3f"/><stop offset="1" stop-color="#259658"/></linearGradient><pattern id="net" width="11" height="11" patternUnits="userSpaceOnUse"><path d="M0 0H11V11" fill="none" stroke="#fff" stroke-opacity=".4"/></pattern><pattern id="crowd" width="23" height="16" patternUnits="userSpaceOnUse"><circle cx="4" cy="6" r="3" fill="#d6a4ed"/><circle cx="15" cy="10" r="3" fill="#e9c373"/><circle cx="22" cy="3" r="2" fill="#fff"/></pattern></defs>
+<rect width="360" height="70" fill="#261b43"/><rect y="12" width="360" height="43" fill="url(#crowd)"/><rect y="55" width="360" height="15" fill="#3b245b"/><text x="180" y="66" fill="#ffd65a" text-anchor="middle" font-size="10" font-weight="bold">VOLEPI ARENA</text><rect y="70" width="360" height="220" fill="url(#grass)"/>
+<path d="M0 110H360V135H0ZM0 175H360V205H0ZM0 250H360V290H0Z" fill="#fff" opacity=".055"/>
+<path d="M46 110H314L350 244H10ZM108 110H252L270 164H90Z" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2"/>
+<rect x="70" y="76" width="220" height="92" fill="#123e30"/><rect x="70" y="76" width="220" height="92" fill="url(#net)" stroke="white" stroke-width="5"/>
+<g id="keeper" transform="translate(180 127)"><ellipse cy="43" rx="25" ry="5" fill="#0004"/><g id="keeperBody"><path d="M-11 15L-18 39M11 15L18 39" stroke="#19232f" stroke-width="12" stroke-linecap="round"/><path d="M-13 -8L-32 4M13 -8L32 4" stroke="#ffab32" stroke-width="11" stroke-linecap="round"/><rect x="-16" y="-17" width="32" height="35" rx="8" fill="#ffab32"/><circle cx="-34" cy="5" r="7" fill="white"/><circle cx="34" cy="5" r="7" fill="white"/><circle cy="-26" r="11" fill="#c58b65"/><path d="M-10 -29Q0 -43 10 -29" fill="#322219"/><text y="5" font-size="13" text-anchor="middle" fill="#28202b" font-weight="bold">1</text></g></g>
+<circle cx="180" cy="241" r="3" fill="white"/><g id="player" transform="translate(148 240)"><ellipse cy="39" rx="22" ry="5" fill="#0005"/><path d="M-9 11L-15 34M10 11L20 33" stroke="#1f253c" stroke-width="12" stroke-linecap="round"/><path d="M-13 -9L-24 10M13 -9L24 3" stroke="#b47c53" stroke-width="8" stroke-linecap="round"/><rect x="-17" y="-17" width="34" height="33" rx="6" fill="#713bd1"/><circle cy="-27" r="12" fill="#b47c53"/><path d="M-12 -28Q-5 -46 11 -32L10 -26Z" fill="#30221e"/><text y="5" text-anchor="middle" fill="white" font-size="15" font-weight="bold">10</text></g>
+<g id="ball" transform="translate(180 241)"><circle r="11" fill="white" stroke="#27313b"/><path d="M0 -7L7 -2L4 6H-4L-7 -2Z" fill="#27313b"/><path d="M0 -7V-11M7 -2L11 -4M4 6L6 10M-4 6L-6 10M-7 -2L-11 -4" stroke="#27313b"/></g></svg><div class="banner" id="banner"></div></div>
+<p>Choose a direction:</p><div class="controls"><button class="aim" data-dir="0">↖ Left</button><button class="aim active" data-dir="1">↑ Center</button><button class="aim" data-dir="2">↗ Right</button></div>
+<p>Tap SHOOT when the marker is green.</p><div class="meter"><div class="zone"></div><div id="needle"></div></div><button id="shoot">⚽ SHOOT</button><p id="result" aria-live="polite">Ready for your first penalty!</p><button id="restart">Play again</button><button id="sound" aria-pressed="true">🔊 Sound on</button></section>
+<section class="card"><h2>🏎️ Pi Racing</h2><p>Coming soon</p></section><section class="card"><h2>🚀 Space Adventure</h2><p>Coming soon</p></section><footer>VolePi • Testnet 2026<br>Game scores have no monetary value.</footer></main>
 <script>
-const el=id=>document.getElementById(id);
-const aimButtons=[...document.querySelectorAll(".aim")];
-let goals=0,shots=0,best=0,aim=1,power=0,busy=false;
-let started=performance.now(),initialized=false;
-let positions=[23,50,77];
-
-function meter(now){
- if(!busy&&shots<5){
-  const phase=((now-started)%1800)/900;
-  power=phase<=1?phase*100:(2-phase)*100;
-  el("needle").style.left=power+"%";
- }
- requestAnimationFrame(meter);
-}
-requestAnimationFrame(meter);
-
-function update(){
- el("goals").textContent=goals;
- el("shots").textContent=shots+" / 5";
- el("best").textContent=best;
- el("shoot").disabled=busy||shots===5;
- el("restart").disabled=busy;
- aimButtons.forEach(b=>{
-  const selected=Number(b.dataset.dir)===aim;
-  b.classList.toggle("active",selected);
-  b.setAttribute("aria-pressed",String(selected));
-  b.disabled=busy||shots===5;
- });
-}
-
-aimButtons.forEach(b=>b.addEventListener("click",()=>{
- if(!busy&&shots<5){
-  aim=Number(b.dataset.dir);
-  update();
- }
-}));
-
-function resetBall(){
- el("pitch").classList.add("reset");
- el("ball").style.left="50%";
- el("ball").style.top="81%";
- el("keeper").style.left="50%";
-}
-
-function shoot(){
- if(busy||shots>=5)return;
- busy=true;
- shots++;
- const accurate=power>=55&&power<=85;
- const dive=Math.floor(Math.random()*3);
- const goal=accurate&&dive!==aim;
- update();
- el("pitch").classList.remove("reset");
- el("keeper").style.left=positions[dive]+"%";
- el("ball").style.left=(accurate?positions[aim]:aim===2?95:5)+"%";
- el("ball").style.top=accurate?"34%":"5%";
- el("result").textContent="Shooting...";
-
- setTimeout(()=>{
-  if(goal)goals++;
-  best=Math.max(best,goals);
-  let message=goal?"⚽ GOAL!":accurate?"🧤 SAVED!":"❌ MISSED!";
-  if(shots===5)message+=" Final score: "+goals+"/5.";
-  resetBall();
-  busy=false;
-  started=performance.now();
-  update();
-  el("result").textContent=message;
- },600);
-}
-
-el("shoot").addEventListener("click",shoot);
-
-el("restart").addEventListener("click",()=>{
- if(busy)return;
- goals=0;
- shots=0;
- aim=1;
- started=performance.now();
- resetBall();
- update();
- el("result").textContent="Ready for your first penalty!";
-});
-
-update();
-
-el("login").addEventListener("click",async()=>{
- const button=el("login"),status=el("status");
- button.disabled=true;
- try{
-  if(!window.Pi)throw new Error("SDK unavailable");
-  if(!initialized){
-   Pi.init({version:"2.0",sandbox:true});
-   initialized=true;
-  }
-
-  const auth=await Pi.authenticate(
-   ["username"],
-   function(payment){
-    console.log("Incomplete payment");
-   }
-  );
-
-  status.textContent="Welcome, "+auth.user.username;
-  button.textContent="Connected with Pi";
-
- }catch(error){
-  status.textContent="Login failed. Open in Pi Browser and try again.";
-  button.disabled=false;
- }
-});
-</script>
-</body>
-</html>
+const el=id=>document.getElementById(id),buttons=[...document.querySelectorAll('.aim')],targets=[105,180,255];
+let goals=0,shots=0,best=0,aim=1,power=0,busy=false,initialized=false,sound=true,audio=null,history=[],started=performance.now();
+try{best=Math.max(0,Math.min(5,Number(localStorage.getItem('volepi-best'))||0))}catch(e){}
+function tone(freq,duration,delay=0){if(!sound||!audio)return;try{const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+delay;o.frequency.value=freq;g.gain.setValueAtTime(.09,t);g.gain.exponentialRampToValueAtTime(.001,t+duration);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+duration)}catch(e){}}
+function meter(now){if(!busy&&shots<5){const p=((now-started)%1800)/900;power=(p<=1?p:2-p)*100;el('needle').style.left=power+'%'}requestAnimationFrame(meter)}requestAnimationFrame(meter);
+function update(){el('goals').textContent=goals;el('shots').textContent=shots+' / 5';el('best').textContent=best;el('shoot').disabled=busy||shots>=5;el('restart').disabled=busy;buttons.forEach(b=>{const s=+b.dataset.dir===aim;b.classList.toggle('active',s);b.setAttribute('aria-pressed',String(s));b.disabled=busy||shots>=5});el('dots').replaceChildren(...Array.from({length:5},(_,i)=>{const d=document.createElement('span');if(i<history.length)d.className=history[i]?'goal':'miss';return d}))}
+buttons.forEach(b=>b.onclick=()=>{if(!busy&&shots<5){aim=+b.dataset.dir;update()}});
+function resetBall(){el('ball').setAttribute('transform','translate(180 241)');el('keeper').setAttribute('transform','translate(180 127)');el('player').setAttribute('transform','translate(148 240)')}
+function shoot(){if(busy||shots>=5)return;busy=true;shots++;try{if(sound){audio=audio||new (window.AudioContext||window.webkitAudioContext)();audio.resume().catch(()=>{});tone(100,.12)}}catch(e){}const accurate=power>=55&&power<=85,dive=Math.floor(Math.random()*3),goal=accurate&&dive!==aim,tx=accurate?targets[aim]:(aim===2?330:30),ty=accurate?113:65;update();el('result').textContent='Shooting…';const start=performance.now();
+function animate(now){const t=Math.min(1,(now-start)/540),ease=1-Math.pow(1-t,2),k=Math.max(0,(t-.15)/.85);el('ball').setAttribute('transform','translate('+(180+(tx-180)*ease)+' '+(241+(ty-241)*ease-25*Math.sin(t*Math.PI))+') scale('+(1-.55*t)+')');el('keeper').setAttribute('transform','translate('+(180+(targets[dive]-180)*k)+' 127) rotate('+((dive-1)*65*k)+')');el('player').setAttribute('transform','translate('+(148+12*Math.sin(t*Math.PI))+' '+(240-8*Math.sin(t*Math.PI))+') rotate('+(-12*Math.sin(t*Math.PI))+')');if(t<1){requestAnimationFrame(animate);return}if(goal){goals++;tone(523,.24);tone(659,.24,.13);tone(784,.4,.26)}else tone(accurate?160:110,.25);history.push(goal);best=Math.max(best,goals);try{localStorage.setItem('volepi-best',String(best))}catch(e){}const message=goal?'⚽ GOAL!':accurate?'🧤 SAVED!':'❌ MISSED!';el('banner').textContent=message;el('banner').classList.remove('show');void el('banner').offsetWidth;el('banner').classList.add('show');el('result').textContent=message+(shots===5?' Final score: '+goals+'/5.':'');update();setTimeout(()=>{resetBall();busy=false;started=performance.now();update()},900)}
+requestAnimationFrame(animate)}
+el('shoot').onclick=shoot;el('restart').onclick=()=>{if(busy)return;goals=shots=0;aim=1;history=[];started=performance.now();resetBall();update();el('result').textContent='Ready for your first penalty!'};
+el('sound').onclick=()=>{sound=!sound;el('sound').textContent=sound?'🔊 Sound on':'🔇 Sound off';el('sound').setAttribute('aria-pressed',String(sound))};update();
+el('login').addEventListener('click',async()=>{const button=el('login'),status=el('status');button.disabled=true;try{if(!window.Pi)throw new Error('SDK unavailable');if(!initialized){Pi.init({version:'2.0',sandbox:true});initialized=true}const auth=await Pi.authenticate(['username'],function(payment){console.log('Incomplete payment')});status.textContent='Welcome, '+auth.user.username;button.textContent='Connected with Pi'}catch(error){status.textContent='Login failed. Open in Pi Browser and try again.';button.disabled=false}});
+</script></body></html>
