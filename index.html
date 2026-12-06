@@ -1,21 +1,78 @@
+ 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VolePi</title>
+<script src="https://sdk.minepi.com/pi-sdk.js"></script>
+<style>
+body {
+ background:#190d30;
+ color:white;
+ text-align:center;
+ font-family:Arial,sans-serif;
+ padding:20px;
+}
+h1 {color:gold;font-size:40px;}
+button {
+ background:gold;
+ color:#190d30;
+ border:0;
+ border-radius:12px;
+ padding:16px 30px;
+ font-size:18px;
+ font-weight:bold;
+}
+.game {
+ background:#30204b;
+ border:1px solid #65458c;
+ border-radius:18px;
+ padding:20px;
+ margin:15px 0;
+}
+h2 {color:gold;}
+</style>
 </head>
-<body style="background:#190d30;color:gold;text-align:center;font-family:Arial;padding:30px">
+<body>
 <h1>🎮 VolePi</h1>
-<h2>Gaming Launchpad</h2>
-<p>Welcome to the Pi Gaming Ecosystem</p>
-<hr>
+<p>Pi Gaming Launchpad</p>
+<button onclick="login()">Sign in with Pi</button>
+<p id="status">Welcome, Pioneer!</p>
+
+<div class="game">
 <h2>⚽ Vole Football</h2>
 <p>Coming Soon</p>
+</div>
+
+<div class="game">
 <h2>🏎️ Pi Racing</h2>
 <p>Coming Soon</p>
+</div>
+
+<div class="game">
 <h2>🚀 Space Adventure</h2>
 <p>Coming Soon</p>
-<p>VolePi Testnet 2026</p>
+</div>
+
+<p>VolePi • Testnet 2026</p>
+
+<script>
+async function login() {
+ const status = document.getElementById("status");
+ try {
+  Pi.init({version:"2.0",sandbox:true});
+  const auth = await Pi.authenticate(
+   ["username"],
+   function(payment) {
+    console.log("Incomplete payment");
+   }
+  );
+  status.textContent = "Welcome, " + auth.user.username;
+ } catch(error) {
+  status.textContent = "Login failed. Open in Pi Browser and try again.";
+ }
+}
+</script>
 </body>
 </html>
