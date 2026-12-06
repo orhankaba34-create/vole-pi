@@ -1,78 +1,217 @@
- 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VolePi</title>
+<title>VolePi | Gaming Launchpad</title>
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
 <style>
-body {
- background:#190d30;
- color:white;
- text-align:center;
- font-family:Arial,sans-serif;
- padding:20px;
-}
-h1 {color:gold;font-size:40px;}
-button {
- background:gold;
- color:#190d30;
- border:0;
- border-radius:12px;
- padding:16px 30px;
- font-size:18px;
- font-weight:bold;
-}
-.game {
- background:#30204b;
- border:1px solid #65458c;
- border-radius:18px;
- padding:20px;
- margin:15px 0;
-}
-h2 {color:gold;}
+*{box-sizing:border-box}
+body{margin:0;background:#190d30;color:white;font:16px Arial,sans-serif;text-align:center}
+main{max-width:540px;margin:auto;padding:18px}
+header{padding:18px 0}
+h1{color:#ffd65a;margin:0;font-size:38px}
+h2{margin:8px 0;color:#ffd65a}
+p{line-height:1.5}
+button{border:0;border-radius:12px;padding:13px 16px;font-size:16px;font-weight:bold;cursor:pointer;background:#ffd65a;color:#190d30;touch-action:manipulation}
+button:disabled{opacity:.5;cursor:default}
+.card{background:#30204b;border:1px solid #65458c;border-radius:20px;margin:16px 0;padding:16px}
+.tag{color:#b7a5d5;font-size:12px;letter-spacing:1px}
+.stats{display:flex;justify-content:space-around;margin:15px 0;color:#e5d8fa}
+.stats strong{display:block;color:white;font-size:25px}
+.pitch{position:relative;overflow:hidden;height:245px;border-radius:14px;background:repeating-linear-gradient(0deg,#168246 0 35px,#1b9151 35px 70px)}
+.goal{position:absolute;top:20px;left:10%;width:80%;height:108px;border:5px solid white;border-bottom:2px solid white;background:repeating-linear-gradient(0deg,transparent 0 13px,#ffffff48 13px 14px),repeating-linear-gradient(90deg,transparent 0 13px,#ffffff48 13px 14px),#145d39}
+.keeper{position:absolute;top:67px;left:50%;width:46px;height:53px;transform:translateX(-50%);transition:left .32s;font-size:42px;line-height:1}
+.spot{position:absolute;top:81%;left:50%;width:7px;height:7px;border-radius:50%;background:white;transform:translate(-50%,-50%)}
+.ball{position:absolute;left:50%;top:81%;transform:translate(-50%,-50%);font-size:31px;transition:left .45s,top .45s}
+.pitch.reset .ball,.pitch.reset .keeper{transition:none}
+.controls{display:flex;gap:7px;margin-top:12px}
+.controls button{flex:1;min-width:0;padding:12px 2px;background:#4c376e;color:white}
+.controls button.active{background:#ffd65a;color:#190d30}
+.meter{position:relative;height:17px;border-radius:10px;background:#6a416b;overflow:hidden;margin:10px 0}
+.zone{position:absolute;left:55%;width:30%;height:100%;background:#32d68b}
+#needle{position:absolute;left:0%;width:5px;height:100%;background:white}
+#shoot{width:100%;margin-top:7px}
+#result{min-height:48px;margin:10px 0;font-weight:bold}
+#restart{background:transparent;color:#ffd65a;border:1px solid #98783e}
+footer{color:#b7a5d5;font-size:12px;padding:12px}
 </style>
 </head>
 <body>
+<main>
+<header>
+<p class="tag">PI TESTNET • GAMING LAUNCHPAD</p>
 <h1>🎮 VolePi</h1>
-<p>Pi Gaming Launchpad</p>
-<button onclick="login()">Sign in with Pi</button>
+<p>Discover. Play. Launch.</p>
+<button id="login">Sign in with Pi</button>
 <p id="status">Welcome, Pioneer!</p>
+</header>
 
-<div class="game">
+<section class="card">
+<span class="tag">FREE TO PLAY</span>
 <h2>⚽ Vole Football</h2>
-<p>Coming Soon</p>
+<p>5 penalties. Beat the goalkeeper!</p>
+
+<div class="stats">
+<div>GOALS<strong id="goals">0</strong></div>
+<div>SHOTS<strong id="shots">0 / 5</strong></div>
+<div>BEST<strong id="best">0</strong></div>
 </div>
 
-<div class="game">
+<div class="pitch reset" id="pitch">
+<div class="goal"></div>
+<div class="keeper" id="keeper">🧤</div>
+<div class="spot"></div>
+<div class="ball" id="ball">⚽</div>
+</div>
+
+<p>Choose a direction:</p>
+<div class="controls">
+<button class="aim" data-dir="0">↖ Left</button>
+<button class="aim active" data-dir="1">↑ Center</button>
+<button class="aim" data-dir="2">↗ Right</button>
+</div>
+
+<p>Press SHOOT when the marker is green.</p>
+<div class="meter">
+<div class="zone"></div>
+<div id="needle"></div>
+</div>
+
+<button id="shoot">⚽ SHOOT</button>
+<p id="result" aria-live="polite">Ready for your first penalty!</p>
+<button id="restart">Play again</button>
+</section>
+
+<section class="card">
 <h2>🏎️ Pi Racing</h2>
-<p>Coming Soon</p>
-</div>
+<p>Coming soon</p>
+</section>
 
-<div class="game">
+<section class="card">
 <h2>🚀 Space Adventure</h2>
-<p>Coming Soon</p>
-</div>
+<p>Coming soon</p>
+</section>
 
-<p>VolePi • Testnet 2026</p>
+<footer>
+VolePi • Testnet 2026<br>
+Game scores have no monetary value.
+</footer>
+</main>
 
 <script>
-async function login() {
- const status = document.getElementById("status");
- try {
-  Pi.init({version:"2.0",sandbox:true});
-  const auth = await Pi.authenticate(
+const el=id=>document.getElementById(id);
+const aimButtons=[...document.querySelectorAll(".aim")];
+let goals=0,shots=0,best=0,aim=1,power=0,busy=false;
+let started=performance.now(),initialized=false;
+let positions=[23,50,77];
+
+function meter(now){
+ if(!busy&&shots<5){
+  const phase=((now-started)%1800)/900;
+  power=phase<=1?phase*100:(2-phase)*100;
+  el("needle").style.left=power+"%";
+ }
+ requestAnimationFrame(meter);
+}
+requestAnimationFrame(meter);
+
+function update(){
+ el("goals").textContent=goals;
+ el("shots").textContent=shots+" / 5";
+ el("best").textContent=best;
+ el("shoot").disabled=busy||shots===5;
+ el("restart").disabled=busy;
+ aimButtons.forEach(b=>{
+  const selected=Number(b.dataset.dir)===aim;
+  b.classList.toggle("active",selected);
+  b.setAttribute("aria-pressed",String(selected));
+  b.disabled=busy||shots===5;
+ });
+}
+
+aimButtons.forEach(b=>b.addEventListener("click",()=>{
+ if(!busy&&shots<5){
+  aim=Number(b.dataset.dir);
+  update();
+ }
+}));
+
+function resetBall(){
+ el("pitch").classList.add("reset");
+ el("ball").style.left="50%";
+ el("ball").style.top="81%";
+ el("keeper").style.left="50%";
+}
+
+function shoot(){
+ if(busy||shots>=5)return;
+ busy=true;
+ shots++;
+ const accurate=power>=55&&power<=85;
+ const dive=Math.floor(Math.random()*3);
+ const goal=accurate&&dive!==aim;
+ update();
+ el("pitch").classList.remove("reset");
+ el("keeper").style.left=positions[dive]+"%";
+ el("ball").style.left=(accurate?positions[aim]:aim===2?95:5)+"%";
+ el("ball").style.top=accurate?"34%":"5%";
+ el("result").textContent="Shooting...";
+
+ setTimeout(()=>{
+  if(goal)goals++;
+  best=Math.max(best,goals);
+  let message=goal?"⚽ GOAL!":accurate?"🧤 SAVED!":"❌ MISSED!";
+  if(shots===5)message+=" Final score: "+goals+"/5.";
+  resetBall();
+  busy=false;
+  started=performance.now();
+  update();
+  el("result").textContent=message;
+ },600);
+}
+
+el("shoot").addEventListener("click",shoot);
+
+el("restart").addEventListener("click",()=>{
+ if(busy)return;
+ goals=0;
+ shots=0;
+ aim=1;
+ started=performance.now();
+ resetBall();
+ update();
+ el("result").textContent="Ready for your first penalty!";
+});
+
+update();
+
+el("login").addEventListener("click",async()=>{
+ const button=el("login"),status=el("status");
+ button.disabled=true;
+ try{
+  if(!window.Pi)throw new Error("SDK unavailable");
+  if(!initialized){
+   Pi.init({version:"2.0",sandbox:true});
+   initialized=true;
+  }
+
+  const auth=await Pi.authenticate(
    ["username"],
-   function(payment) {
+   function(payment){
     console.log("Incomplete payment");
    }
   );
-  status.textContent = "Welcome, " + auth.user.username;
- } catch(error) {
-  status.textContent = "Login failed. Open in Pi Browser and try again.";
+
+  status.textContent="Welcome, "+auth.user.username;
+  button.textContent="Connected with Pi";
+
+ }catch(error){
+  status.textContent="Login failed. Open in Pi Browser and try again.";
+  button.disabled=false;
  }
-}
+});
 </script>
 </body>
 </html>
